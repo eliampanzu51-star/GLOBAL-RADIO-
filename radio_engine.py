@@ -188,7 +188,7 @@ async def make_mp3(text, kipindi, out_path):
     if edge_tts is None:
         return False
     voices = get_voices_for_show(kipindi)
-        text = re.sub(r'[*#_~`>\-]+', '', text)
+    text = re.sub(r'[*#_~`>\-]+', '', text)
     text = text.replace("---", "").replace("___", "")
     parts = re.split(r'(?<=[.!?])\s+', text)
     parts = [p.strip() for p in parts if len(p.strip()) > 10]
