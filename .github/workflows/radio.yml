@@ -46,6 +46,8 @@ jobs:
         run: |
           git config user.name "GPOSTZ Radio"
           git config user.email "radio@gpostz.com"
-          git add vipindi/ simulizi_state.json || true
-          git commit -m "Kipindi kipya: ${{ github.event.inputs.kipindi || 'habari' }} - $(date +'%Y-%m-%d %H:%M')" || echo "Hakuna kipya"
-          git push || echo "Push imefel"
+                    git add vipindi/
+          if [ -f "simulizi_state.json" ]; then
+            git add simulizi_state.json
+          fi
+          git diff --staged --quiet || (git commit -m "Kipindi kipya" && git push)
