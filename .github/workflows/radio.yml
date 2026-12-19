@@ -1,0 +1,49 @@
+name: GPOSTZ Radio - Vipindi Vyote
+
+on:
+  schedule:
+    # 11:30 asubuhi - Habari Fupi ya Saa 12
+    - cron: '30 8 * * *'
+    # 6:30 mchana - Habari Kuu ya Saa 7
+    - cron: '30 15 * * *'
+    # 9:30 jioni - Michezo ya Saa 10
+    - cron: '30 18 * * *'
+    # 1:30 usiku - Simulizi ya Saa 2 usiku
+    - cron: '30 22 * * *'
+    # 3:00 asubuhi - Soko la mchana (inatengenezwa mapema)
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+    inputs:
+      kipindi:
+        description: 'Chagua kipindi cha kutest'
+        required: false
+        default: 'habari'
+        type: choice
+        options:
+          - habari
+          - michezo
+          - simulizi
+          - soko
+          - historia
+
+jobs:
+  radio:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Chukua code
+        uses: actions/checkout@v4
+
+      - name: Weka Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Weka vifaa
+        run: pip install requests
+
+      - name: Washa Injini - Kulingana na Saa
+        env:
+          AI_KEY_1: ${{ secrets.AI_KEY_1 }}
+          AI_KEY_2: ${{ secrets.AI_KEY_2 }}
+          KIPINDI: ${{ inputs.kipindi }}
+        run: python radio_engine.py
