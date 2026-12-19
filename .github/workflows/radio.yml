@@ -39,7 +39,7 @@ jobs:
           python-version: '3.11'
 
       - name: Weka vifaa
-        run: pip install requests
+        run: pip install requests edge-tts
 
       - name: Washa Injini - Kulingana na Saa
         env:
@@ -47,3 +47,11 @@ jobs:
           AI_KEY_2: ${{ secrets.AI_KEY_2 }}
           KIPINDI: ${{ inputs.kipindi }}
         run: python radio_engine.py
+
+      - name: Hifadhi MP3 na Muswada kwenye Repo
+        run: |
+          git config user.name "GPOSTZ Radio"
+          git config user.email "radio@gpostz.com"
+          git add vipindi/ || true
+          git commit -m "Kipindi kipya" || echo "Hakuna kipya"
+          git push || echo "Push imefel"
