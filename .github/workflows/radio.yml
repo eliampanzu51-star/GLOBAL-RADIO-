@@ -1,0 +1,51 @@
+name: GPOSTZ Radio - Vipindi Vyote
+
+on:
+  workflow_dispatch:
+    inputs:
+      kipindi:
+        description: 'Chagua kipindi'
+        required: true
+        default: 'habari'
+        type: choice
+        options:
+          - habari
+          - michezo
+          - simulizi
+          - soko
+          - historia
+  schedule:
+    - cron: '0 5 * * *'
+    - cron: '0 12 * * *'
+    - cron: '0 15 * * *'
+    - cron: '0 19 * * *'
+
+permissions:
+  contents: write
+
+jobs:
+  tengeneza:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Sakinisha
+        run: pip install requests edge-tts
+      - name: Tengeneza Kipindi
+        env:
+          AI_KEY_1: ${{ secrets.AI_KEY_1 }}
+          AI_KEY_2: ${{ secrets.AI_KEY_2 }}
+          AI_KEY_3: ${{ secrets.AI_KEY_3 }}
+          AI_KEY_4: ${{ secrets.AI_KEY_4 }}
+          AI_KEY_5: ${{ secrets.AI_KEY_5 }}
+          KIPINDI: ${{ github.event.inputs.kipindi || 'habari' }}
+        run: python radio_engine.py
+      - name: Hifadhi Vipindi - PUSH
+        run: |
+          git config user.name "GPOSTZ Radio"
+          git config user.email "radio@gpostz.com"
+          git add vipindi/ simulizi_state.json || true
+          git commit -m "Kipindi kipya: ${{ github.event.inputs.kipindi || 'habari' }} - $(date +'%Y-%m-%d %H:%M')" || echo "Hakuna kipya"
+          git push || echo "Push imefel"
