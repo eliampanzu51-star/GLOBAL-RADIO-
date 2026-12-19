@@ -46,7 +46,7 @@ jobs:
         run: |
           git config user.name "GPOSTZ Radio"
           git config user.email "radio@gpostz.com"
-                    git add vipindi/
+          git add vipindi/
           if [ -f "simulizi_state.json" ]; then
             git add simulizi_state.json
           fi
