@@ -147,6 +147,7 @@ def build_prompt(kipindi):
     today = datetime.datetime.now().strftime("%A, %d %B %Y")
     base = (
         "Wewe ni mtengenezaji wa kipindi cha redio cha Kiswahili. Tengeneza kipindi cha redio kutokana na data hii. "
+        "USITUMIE KABISA alama hizi: nyota *, reli ---, #, >, _, ~, `, au namba za orodha. Andika maneno tupu tu kama mtu anaongea kwenye redio. "
         "Wewe amua kila kitu - watangazaji wangapi, majina yao mapya leo, mtindo mpya, mwanzo mpya, mwisho mpya, urefu, "
         "wapi pa kupumzika, wapi pa kuweka matangazo ya kubuni, wapi pa kucheka, wapi pa kuwa serious. "
         "Usirudie chochote cha jana. Buni kitu kipya kabisa. Tumia Kiswahili fasaha cha kuongea, sio cha kuandika. "
@@ -187,6 +188,8 @@ async def make_mp3(text, kipindi, out_path):
     if edge_tts is None:
         return False
     voices = get_voices_for_show(kipindi)
+        text = re.sub(r'[*#_~`>\-]+', '', text)
+    text = text.replace("---", "").replace("___", "")
     parts = re.split(r'(?<=[.!?])\s+', text)
     parts = [p.strip() for p in parts if len(p.strip()) > 10]
     audio_chunks = []
