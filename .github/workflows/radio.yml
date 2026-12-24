@@ -32,7 +32,9 @@ jobs:
         with:
           python-version: '3.11'
       - name: Sakinisha
-        run: pip install requests edge-tts
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          pip install requests edge-tts
       - name: Tengeneza Kipindi
         env:
           AI_KEY_1: ${{ secrets.AI_KEY_1 }}
@@ -42,11 +44,21 @@ jobs:
           AI_KEY_5: ${{ secrets.AI_KEY_5 }}
           KIPINDI: ${{ github.event.inputs.kipindi || 'habari' }}
         run: python radio_engine.py
+      - name: Tengeneza Video
+        run: python video_engine.py
+      - name: Pakua Video Hapa - Artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-ya-simulizi
+          path: vipindi/*.mp4
+          if-no-files-found: ignore
       - name: Hifadhi Vipindi - PUSH
         run: |
           git config user.name "GPOSTZ Radio"
           git config user.email "radio@gpostz.com"
-          git add vipindi/
+          rm -f vipindi/scene_*.jpg vipindi/captions.srt vipindi/*.mp4
+          git add vipindi/*.txt vipindi/*.mp3 2>/dev/null || true
           if [ -f "simulizi_state.json" ]; then
             git add simulizi_state.json
           fi
